@@ -16,11 +16,11 @@ export function MissionVision() {
         <View style={[styles.row, stack && styles.rowStack]}>
           {/* Mission Card */}
           <View style={[styles.card, stack && styles.cardStack]}>
-            <View style={styles.thumbWrap}>
+            <View style={[styles.thumbWrap, isMobile && styles.thumbWrapMobile]}>
               <Image
                 source={MISSION_VISION.mission.image}
                 style={styles.thumb}
-                resizeMode="cover"
+                resizeMode="contain"
                 accessibilityLabel="Magasool Mission - Sourcing with farmers"
               />
             </View>
@@ -28,7 +28,7 @@ export function MissionVision() {
             <View style={styles.contentWrap}>
               <View style={styles.titleRow}>
                 <View style={styles.iconCircle}>
-                  <Ionicons name="leaf-outline" size={16} color={colors.greenDeep} />
+                  <Ionicons name="leaf-outline" size={18} color={colors.greenDeep} />
                 </View>
                 <Text style={styles.title}>{MISSION_VISION.mission.title}</Text>
               </View>
@@ -38,11 +38,11 @@ export function MissionVision() {
 
           {/* Vision Card */}
           <View style={[styles.card, stack && styles.cardStack]}>
-            <View style={styles.thumbWrap}>
+            <View style={[styles.thumbWrap, isMobile && styles.thumbWrapMobile]}>
               <Image
                 source={MISSION_VISION.vision.image}
                 style={styles.thumb}
-                resizeMode="cover"
+                resizeMode="contain"
                 accessibilityLabel="Magasool Vision - Global supply port"
               />
             </View>
@@ -50,7 +50,7 @@ export function MissionVision() {
             <View style={styles.contentWrap}>
               <View style={styles.titleRow}>
                 <View style={styles.iconCircle}>
-                  <Ionicons name="eye-outline" size={16} color={colors.greenDeep} />
+                  <Ionicons name="eye-outline" size={18} color={colors.greenDeep} />
                 </View>
                 <Text style={styles.title}>{MISSION_VISION.vision.title}</Text>
               </View>
@@ -66,38 +66,41 @@ export function MissionVision() {
 const styles = StyleSheet.create({
   section: {
     backgroundColor: '#FAFCFA',
-    paddingVertical: 56,
+    paddingVertical: 64,
     borderTopWidth: 1,
     borderTopColor: '#EFF5F0',
   },
   row: {
     flexDirection: 'row',
-    gap: 20 as unknown as number,
+    gap: 24 as unknown as number,
   },
   rowStack: {
     flexDirection: 'column',
-    gap: 18 as unknown as number,
+    gap: 22 as unknown as number,
   },
   card: {
     flex: 1,
-    flexDirection: 'row',
+    flexDirection: 'column',
     backgroundColor: '#FFFFFF',
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: '#DFECE2',
-    padding: 16,
-    gap: 14 as unknown as number,
+    padding: 20,
+    gap: 18 as unknown as number,
     ...shadow.soft,
   },
   cardStack: {
     width: '100%',
   },
   thumbWrap: {
-    width: 120,
-    borderRadius: radius.sm,
+    width: '100%',
+    height: 360,
+    borderRadius: radius.md,
     overflow: 'hidden',
-    backgroundColor: '#E8F2EA',
-    flexShrink: 0,
+    backgroundColor: '#F5FAF6',
+  },
+  thumbWrapMobile: {
+    height: 220,
   },
   thumb: {
     width: '100%',
@@ -109,25 +112,25 @@ const styles = StyleSheet.create({
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 10,
   },
   iconCircle: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
     backgroundColor: colors.greenSoft,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 8,
+    marginRight: 10,
   },
   title: {
-    fontSize: 16,
+    fontSize: 22,
     fontWeight: '900',
     color: colors.greenDeep,
   },
   text: {
-    fontSize: 12,
-    lineHeight: 18,
+    fontSize: 14.5,
+    lineHeight: 22,
     color: colors.body,
   },
 });

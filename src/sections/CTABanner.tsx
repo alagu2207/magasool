@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet, Platform } from 'react-native';
+import { View, Text, StyleSheet, Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors, radius } from '../theme';
 import { Container } from '../ui/Container';
@@ -55,30 +55,18 @@ export function CTABanner() {
             <Button
               label={CTA_BANNER.ctaPrimary}
               variant="orange"
-              size="sm"
+              size="md"
               icon="arrow-forward"
               iconPosition="right"
               onPress={handleRequestQuote}
             />
             <Button
               label={CTA_BANNER.ctaSecondary}
-              variant="green-outline"
-              size="sm"
+              variant="white-outline"
+              size="md"
               onPress={() => scrollToSection('products')}
-              style={styles.outlineBtn}
             />
           </View>
-
-          {!isMobile && (
-            <View style={styles.produceImageWrap}>
-              <Image
-                source={require('../../assets/mockup/cta-produce.png')}
-                style={styles.produceImage}
-                resizeMode="cover"
-                accessibilityLabel="Fresh produce crates"
-              />
-            </View>
-          )}
         </LinearGradient>
       </Container>
     </View>
@@ -88,12 +76,12 @@ export function CTABanner() {
 const styles = StyleSheet.create({
   section: {
     backgroundColor: '#FFFFFF',
-    paddingVertical: 24,
+    paddingVertical: 32,
   },
   banner: {
     borderRadius: radius.md,
-    paddingVertical: 24,
-    paddingHorizontal: 28,
+    paddingVertical: 32,
+    paddingHorizontal: 34,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -103,56 +91,37 @@ const styles = StyleSheet.create({
   bannerStack: {
     flexDirection: 'column',
     alignItems: 'flex-start',
-    paddingVertical: 24,
-    paddingHorizontal: 20,
+    paddingVertical: 28,
+    paddingHorizontal: 22,
   },
   copyWrap: {
     flex: 1.5,
-    paddingRight: 20,
-    zIndex: 2,
+    paddingRight: 24,
   },
   copyWrapStack: {
     paddingRight: 0,
-    marginBottom: 16,
+    marginBottom: 18,
   },
   title: {
     color: colors.white,
-    fontSize: 20,
+    fontSize: 24,
     fontWeight: '900',
     letterSpacing: -0.2,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   subtitle: {
-    color: 'rgba(255,255,255,0.85)',
-    fontSize: 12.5,
-    lineHeight: 18,
-    maxWidth: 500,
+    color: 'rgba(255,255,255,0.88)',
+    fontSize: 14.5,
+    lineHeight: 21,
+    maxWidth: 580,
   },
   actionWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10 as unknown as number,
-    zIndex: 2,
+    gap: 12 as unknown as number,
   },
   actionWrapStack: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-  },
-  outlineBtn: {
-    borderColor: 'rgba(255,255,255,0.5)',
-    backgroundColor: 'rgba(255,255,255,0.08)',
-  },
-  produceImageWrap: {
-    position: 'absolute',
-    right: 0,
-    bottom: 0,
-    top: 0,
-    width: 140,
-    opacity: 0.65,
-    overflow: 'hidden',
-  },
-  produceImage: {
-    width: '100%',
-    height: '100%',
   },
 });

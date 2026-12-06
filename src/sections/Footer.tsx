@@ -46,6 +46,10 @@ export function Footer() {
 
   const handleLink = (link: string) => {
     trackEvent('footer_link_click', { link });
+    if (link === 'Contact Support') {
+      Linking.openURL(FOOTER.contact.whatsappUrl);
+      return;
+    }
     if (link === 'Request a Quote') {
       const el = typeof document !== 'undefined' ? document.getElementById('rfq-form') : null;
       if (el) {
@@ -119,20 +123,44 @@ export function Footer() {
                 <Text style={styles.contactText}>{FOOTER.contact.address}</Text>
               </View>
 
-              <View style={styles.contactItem}>
+              <Pressable
+                style={styles.contactItem}
+                accessibilityRole="link"
+                accessibilityLabel={`Call ${FOOTER.contact.phone}`}
+                onPress={() => {
+                  trackEvent('footer_contact_click', { type: 'phone' });
+                  Linking.openURL(`tel:${FOOTER.contact.phone.replace(/\s+/g, '')}`);
+                }}
+              >
                 <Ionicons name="call-outline" size={13} color="#6EE7B7" style={{ marginTop: 2, marginRight: 6 }} />
                 <Text style={styles.contactText}>{FOOTER.contact.phone}</Text>
-              </View>
+              </Pressable>
 
-              <View style={styles.contactItem}>
+              <Pressable
+                style={styles.contactItem}
+                accessibilityRole="link"
+                accessibilityLabel={`Email ${FOOTER.contact.email}`}
+                onPress={() => {
+                  trackEvent('footer_contact_click', { type: 'email' });
+                  Linking.openURL(`mailto:${FOOTER.contact.email}`);
+                }}
+              >
                 <Ionicons name="mail-outline" size={13} color="#6EE7B7" style={{ marginTop: 2, marginRight: 6 }} />
                 <Text style={styles.contactText}>{FOOTER.contact.email}</Text>
-              </View>
+              </Pressable>
 
-              <View style={styles.contactItem}>
+              <Pressable
+                style={styles.contactItem}
+                accessibilityRole="link"
+                accessibilityLabel="Contact Support on WhatsApp"
+                onPress={() => {
+                  trackEvent('footer_contact_click', { type: 'whatsapp' });
+                  Linking.openURL(FOOTER.contact.whatsappUrl);
+                }}
+              >
                 <Ionicons name="logo-whatsapp" size={13} color="#6EE7B7" style={{ marginTop: 2, marginRight: 6 }} />
                 <Text style={styles.contactText}>{FOOTER.contact.whatsapp}</Text>
-              </View>
+              </Pressable>
             </View>
           </View>
         </View>

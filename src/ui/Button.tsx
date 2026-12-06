@@ -5,7 +5,7 @@ import { colors, radius, glass } from '../theme';
 import { sound } from './sound';
 import { trackClick } from '../analytics/analytics';
 
-type Variant = 'green' | 'orange' | 'yellow' | 'outline' | 'ghost' | 'glass' | 'green-outline' | 'orange-outline';
+type Variant = 'green' | 'orange' | 'yellow' | 'outline' | 'ghost' | 'glass' | 'green-outline' | 'orange-outline' | 'white-outline';
 type Size = 'sm' | 'md' | 'lg';
 
 type Props = {
@@ -41,6 +41,7 @@ export function Button({
   const isOutline = variant === 'outline';
   const isGreenOutline = variant === 'green-outline';
   const isOrangeOutline = variant === 'orange-outline';
+  const isWhiteOutline = variant === 'white-outline';
   const isGhost = variant === 'ghost';
   const isGlass = variant === 'glass';
 
@@ -60,6 +61,8 @@ export function Button({
       ? colors.green
       : isOrangeOutline
       ? colors.orange
+      : isWhiteOutline
+      ? colors.white
       : isOutline
       ? colors.ink
       : isGlass
@@ -73,6 +76,8 @@ export function Button({
       ? colors.green
       : isOrangeOutline
       ? colors.orange
+      : isWhiteOutline
+      ? colors.white
       : isGlass
       ? glass.border
       : colors.border;
@@ -94,7 +99,7 @@ export function Button({
           paddingVertical: pad.py,
           paddingHorizontal: pad.px,
           borderRadius: pill ? radius.pill : radius.sm,
-          borderWidth: isOutline || isGreenOutline || isOrangeOutline || isGlass ? 1.5 : 0,
+          borderWidth: isOutline || isGreenOutline || isOrangeOutline || isWhiteOutline || isGlass ? 1.5 : 0,
           borderColor,
           opacity: pressed ? 0.85 : 1,
           alignSelf: full ? 'stretch' : 'flex-start',

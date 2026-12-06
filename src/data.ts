@@ -185,10 +185,10 @@ export const WHY_CHOOSE = [
 ];
 
 export const STATS = [
-  { icon: 'basket-outline' as const, value: '[XX]+', label: 'Product Varieties' },
-  { icon: 'person-outline' as const, value: '[XX]+', label: 'Farmer Sourcing Partners' },
-  { icon: 'globe-outline' as const, value: '[XX]+', label: 'Countries Served' },
-  { icon: 'boat-outline' as const, value: '[XX]+', label: 'Export Orders' },
+  { icon: 'basket-outline' as const, value: '200+', label: 'Product Varieties' },
+  { icon: 'person-outline' as const, value: '100+', label: 'Farmer Sourcing Partners' },
+  { icon: 'globe-outline' as const, value: '4+', label: 'Countries Served' },
+  { icon: 'boat-outline' as const, value: '400+', label: 'Export Orders' },
 ];
 
 export const GLOBAL_MARKETS = {
@@ -207,12 +207,12 @@ export const MISSION_VISION = {
   mission: {
     title: 'Our Mission',
     text: 'To connect the richness of Indian agriculture with global markets by exporting fresh, high-quality vegetables and fruits. We strive to deliver farm-fresh produce to international customers through reliable sourcing, quality-focused practices, transparent business relationships, and efficient export services while creating sustainable opportunities for local farmers.',
-    image: require('../assets/mockup/mission-farmer.png'),
+    image: require('../assets/mockup/mission-farmer.jpg'),
   },
   vision: {
     title: 'Our Vision',
     text: "To become a trusted global supplier of fresh Indian agricultural produce, bringing the diversity and quality of India's farms to international markets. We envision building a strong global supply network that empowers local farmers, strengthens international trade relationships, and establishes Indian agricultural products as a preferred choice worldwide.",
-    image: require('../assets/mockup/vision-port.png'),
+    image: require('../assets/mockup/vision-port.jpg'),
   },
 };
 
@@ -515,10 +515,8 @@ export const TERMS = {
  * Replace the URLs with Magasool's real profile links.
  */
 export const SOCIALS = [
-  { icon: 'logo-linkedin' as const, label: 'LinkedIn', url: 'https://linkedin.com' },
-  { icon: 'logo-twitter' as const, label: 'Twitter', url: 'https://twitter.com' },
-  { icon: 'logo-instagram' as const, label: 'Instagram', url: 'https://instagram.com/magasool.india' },
-  { icon: 'logo-youtube' as const, label: 'YouTube', url: 'https://youtube.com' },
+  { icon: 'logo-instagram' as const, label: 'Instagram', url: 'https://www.instagram.com/magasool.india/' },
+  { icon: 'logo-facebook' as const, label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61590699693594' },
 ];
 
 export const FOOTER = {
@@ -540,10 +538,11 @@ export const FOOTER = {
   ],
   contact: {
     title: 'Get In Touch',
-    address: 'Your Company Address, City, State, India - Pin: [XXXXXX]',
-    phone: '+91 [Your Phone Number]',
+    address: 'Tamil Nadu, India',
+    phone: '+91 9790575351',
     email: 'info@magasool.com',
     whatsapp: 'Contact Support',
+    whatsappUrl: 'https://wa.me/919790575351',
   },
   socials: SOCIALS,
 };

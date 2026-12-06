@@ -11,8 +11,6 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { radius, shadow } from '../theme';
-import { useResponsive } from '../hooks/useResponsive';
 
 const INTRO_GIF = require('../../assets/intro.gif');
 
@@ -23,12 +21,10 @@ const AUTO_CLOSE_AFTER_LOAD_MS = 10000;
 const FALLBACK_CLOSE_MS = 18000;
 
 export function IntroDialog() {
-  const { isMobile } = useResponsive();
   const [visible, setVisible] = useState(true);
   const [loaded, setLoaded] = useState(false);
 
   const opacity = useRef(new Animated.Value(0)).current;
-  const scale = useRef(new Animated.Value(0.95)).current;
   const progress = useRef(new Animated.Value(0)).current;
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closingRef = useRef(false);
@@ -40,40 +36,24 @@ export function IntroDialog() {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
-    Animated.parallel([
-      Animated.timing(opacity, {
-        toValue: 0,
-        duration: 400,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: false,
-      }),
-      Animated.timing(scale, {
-        toValue: 0.96,
-        duration: 400,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: false,
-      }),
-    ]).start(() => {
+    Animated.timing(opacity, {
+      toValue: 0,
+      duration: 420,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    }).start(() => {
       setVisible(false);
     });
   };
 
   // Entrance fade + safety fallback timer
   useEffect(() => {
-    Animated.parallel([
-      Animated.timing(opacity, {
-        toValue: 1,
-        duration: 320,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: false,
-      }),
-      Animated.timing(scale, {
-        toValue: 1,
-        duration: 320,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: false,
-      }),
-    ]).start();
+    Animated.timing(opacity, {
+      toValue: 1,
+      duration: 300,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    }).start();
 
     const fallback = setTimeout(closeDialog, FALLBACK_CLOSE_MS);
     return () => {
@@ -82,7 +62,7 @@ export function IntroDialog() {
     };
   }, []);
 
-  // Once the GIF finishes loading, run progress bar and auto-close after it completes
+  // Once the GIF finishes loading, run progress bar and auto-close after playback finishes
   const handleMediaLoad = () => {
     if (loaded) return;
     setLoaded(true);
@@ -112,101 +92,93 @@ export function IntroDialog() {
       statusBarTranslucent
       onRequestClose={closeDialog}
     >
-      <Animated.View style={[styles.backdrop, { opacity }]}>
-        <Animated.View
-          style={[
-            styles.card,
-            isMobile ? styles.cardMobile : styles.cardLaptop,
-            { transform: [{ scale }] },
-          ]}
-        >
-          {!loaded && (
-            <View style={styles.loaderWrap}>
-              <ActivityIndicator size="large" color="#4ADE80" />
-            </View>
-          )}
-
-          {/* Full-bleed landscape GIF filling 100% of the dialog box */}
+      <Animated.View style={[styles.fullScreen, { opacity }]}>
+        {/* Full-screen ambient blurred fill matching the live GIF */}
+        <View style={styles.ambientWrap} pointerEvents="none">
           <Image
             source={INTRO_GIF}
-            style={styles.media}
+            style={[
+              styles.ambientImg,
+              Platform.OS === 'web'
+                ? ({ filter: 'blur(30px) brightness(0.55) saturate(1.15)', transform: [{ scale: 1.12 }] } as any)
+                : { opacity: 0.45 },
+            ]}
             resizeMode="cover"
-            onLoad={handleMediaLoad}
-            onError={closeDialog}
-            accessibilityLabel="Magasool packing animation"
           />
+        </View>
 
-          <Pressable
-            onPress={closeDialog}
-            style={styles.closeBtn}
-            accessibilityRole="button"
-            accessibilityLabel="Close welcome dialog"
-          >
-            <Ionicons name="close" size={20} color="#FFFFFF" />
-          </Pressable>
-
-          {/* Subtle progress bar showing auto-close timing */}
-          <View style={styles.progressTrack}>
-            <Animated.View style={[styles.progressFill, { width: progressWidth }]} />
+        {!loaded && (
+          <View style={styles.loaderWrap}>
+            <ActivityIndicator size="large" color="#4ADE80" />
           </View>
-        </Animated.View>
+        )}
+
+        {/* Full-screen uncropped original GIF (nothing cut left, right, top, or bottom) */}
+        <Image
+          source={INTRO_GIF}
+          style={styles.media}
+          resizeMode="contain"
+          onLoad={handleMediaLoad}
+          onError={closeDialog}
+          accessibilityLabel="Magasool packing animation"
+        />
+
+        <Pressable
+          onPress={closeDialog}
+          style={styles.closeBtn}
+          accessibilityRole="button"
+          accessibilityLabel="Close welcome dialog"
+        >
+          <Ionicons name="close" size={22} color="#FFFFFF" />
+        </Pressable>
+
+        {/* Bottom progress bar */}
+        <View style={styles.progressTrack}>
+          <Animated.View style={[styles.progressFill, { width: progressWidth }]} />
+        </View>
       </Animated.View>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
-  backdrop: {
+  fullScreen: {
     flex: 1,
-    backgroundColor: 'rgba(6, 20, 11, 0.76)',
+    width: '100%',
+    height: '100%',
+    backgroundColor: '#0A190E',
+    position: 'relative',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 16,
-    ...(Platform.OS === 'web'
-      ? ({
-          backdropFilter: 'blur(14px)',
-          WebkitBackdropFilter: 'blur(14px)',
-        } as any)
-      : null),
-  },
-  card: {
-    aspectRatio: 5 / 4,
-    borderRadius: radius.lg,
     overflow: 'hidden',
-    backgroundColor: '#132416',
-    borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
-    position: 'relative',
-    ...shadow.card,
   },
-  cardLaptop: {
-    width: 740,
-    maxWidth: '90%',
-    maxHeight: Platform.OS === 'web' ? ('84vh' as any) : 580,
+  ambientWrap: {
+    ...StyleSheet.absoluteFill,
+    overflow: 'hidden',
   },
-  cardMobile: {
-    width: '94%',
-    maxWidth: 480,
-    maxHeight: Platform.OS === 'web' ? ('76vh' as any) : 380,
+  ambientImg: {
+    width: '100%',
+    height: '100%',
   },
   loaderWrap: {
     ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 5,
-    backgroundColor: 'rgba(19, 36, 22, 0.9)',
+    backgroundColor: '#0A190E',
   },
   media: {
     width: '100%',
     height: '100%',
+    zIndex: 2,
   },
   closeBtn: {
     position: 'absolute',
-    top: 12,
-    right: 12,
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    top: 20,
+    right: 20,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     backgroundColor: 'rgba(0, 0, 0, 0.55)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.35)',
@@ -219,7 +191,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    height: 3,
+    height: 4,
     backgroundColor: 'rgba(255, 255, 255, 0.18)',
     zIndex: 10,
   },
