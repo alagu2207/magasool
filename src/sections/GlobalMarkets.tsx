@@ -62,10 +62,10 @@ export function GlobalMarkets() {
           {/* Port / Terminal Image on Right */}
           <View style={[styles.portImageWrap, stack && styles.portImageWrapStack]}>
             <Image
-              source={require('../../assets/mockup/global-port.png')}
+              source={require('../../assets/mockup/global-port.jpg')}
               style={styles.portImage}
               resizeMode="cover"
-              accessibilityLabel="International shipping port cargo terminal"
+              accessibilityLabel="International shipping port and air cargo export terminal"
             />
           </View>
         </View>

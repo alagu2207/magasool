@@ -26,19 +26,19 @@ export const EXPORT_PROCESS = {
       no: '01',
       title: 'Product Sourcing',
       desc: 'We source fresh vegetables and fruits through our local agricultural network, prioritizing freshness and quality.',
-      image: require('../assets/mockup/process-sourcing.png'),
+      image: require('../assets/mockup/process-sourcing.jpg'),
     },
     {
       no: '02',
       title: 'Quality & Packaging',
       desc: 'Our export process focuses on product inspection, grading, appropriate packaging, and handling requirements.',
-      image: require('../assets/mockup/process-quality.png'),
+      image: require('../assets/mockup/process-quality.jpg'),
     },
     {
       no: '03',
       title: 'Global Export',
       desc: "We coordinate export operations and international supply to meet our buyers' requirements.",
-      image: require('../assets/mockup/process-export.png'),
+      image: require('../assets/mockup/process-export.jpg'),
     },
   ],
 };

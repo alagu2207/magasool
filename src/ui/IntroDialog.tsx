@@ -11,20 +11,16 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, radius, shadow } from '../theme';
+import { radius, shadow } from '../theme';
 import { useResponsive } from '../hooks/useResponsive';
 
-/**
- * Intro media shown inside the startup dialog.
- * Replace with `require('../../assets/intro.gif')` once your animated .gif file is placed in assets/.
- */
-const INTRO_MEDIA = require('../../assets/intro-box.jpg');
+const INTRO_GIF = require('../../assets/intro.gif');
 
-/** How long (ms) to keep the dialog visible once the GIF/image finishes loading before auto-closing. */
-const AUTO_CLOSE_AFTER_LOAD_MS = 3200;
+/** Exact playback duration (ms) of assets/intro.gif (10.00s) before auto-closing. */
+const AUTO_CLOSE_AFTER_LOAD_MS = 10000;
 
-/** Safety fallback (ms) so the dialog never stays stuck if onLoad fails to fire. */
-const FALLBACK_CLOSE_MS = 6500;
+/** Safety fallback (ms) if onLoad fails or network is slow. */
+const FALLBACK_CLOSE_MS = 18000;
 
 export function IntroDialog() {
   const { isMobile } = useResponsive();
@@ -32,7 +28,8 @@ export function IntroDialog() {
   const [loaded, setLoaded] = useState(false);
 
   const opacity = useRef(new Animated.Value(0)).current;
-  const scale = useRef(new Animated.Value(0.94)).current;
+  const scale = useRef(new Animated.Value(0.95)).current;
+  const progress = useRef(new Animated.Value(0)).current;
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closingRef = useRef(false);
 
@@ -46,13 +43,13 @@ export function IntroDialog() {
     Animated.parallel([
       Animated.timing(opacity, {
         toValue: 0,
-        duration: 380,
+        duration: 400,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       }),
       Animated.timing(scale, {
         toValue: 0.96,
-        duration: 380,
+        duration: 400,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       }),
@@ -61,7 +58,7 @@ export function IntroDialog() {
     });
   };
 
-  // Animate dialog entrance and arm a safety fallback timer on mount
+  // Entrance fade + safety fallback timer
   useEffect(() => {
     Animated.parallel([
       Animated.timing(opacity, {
@@ -85,14 +82,27 @@ export function IntroDialog() {
     };
   }, []);
 
-  // Once the GIF / image finishes loading, auto-close after it plays
+  // Once the GIF finishes loading, run progress bar and auto-close after it completes
   const handleMediaLoad = () => {
+    if (loaded) return;
     setLoaded(true);
+    Animated.timing(progress, {
+      toValue: 1,
+      duration: AUTO_CLOSE_AFTER_LOAD_MS,
+      easing: Easing.linear,
+      useNativeDriver: false,
+    }).start();
+
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     closeTimerRef.current = setTimeout(closeDialog, AUTO_CLOSE_AFTER_LOAD_MS);
   };
 
   if (!visible) return null;
+
+  const progressWidth = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0%', '100%'],
+  });
 
   return (
     <Modal
@@ -106,23 +116,24 @@ export function IntroDialog() {
         <Animated.View
           style={[
             styles.card,
-            isMobile ? styles.cardMobile : styles.cardDesktop,
+            isMobile ? styles.cardMobile : styles.cardLaptop,
             { transform: [{ scale }] },
           ]}
         >
           {!loaded && (
             <View style={styles.loaderWrap}>
-              <ActivityIndicator size="large" color={colors.greenDeep} />
+              <ActivityIndicator size="large" color="#4ADE80" />
             </View>
           )}
 
+          {/* Full-bleed landscape GIF filling 100% of the dialog box */}
           <Image
-            source={INTRO_MEDIA}
+            source={INTRO_GIF}
             style={styles.media}
             resizeMode="cover"
             onLoad={handleMediaLoad}
             onError={closeDialog}
-            accessibilityLabel="Magasool welcome animation"
+            accessibilityLabel="Magasool packing animation"
           />
 
           <Pressable
@@ -133,6 +144,11 @@ export function IntroDialog() {
           >
             <Ionicons name="close" size={20} color="#FFFFFF" />
           </Pressable>
+
+          {/* Subtle progress bar showing auto-close timing */}
+          <View style={styles.progressTrack}>
+            <Animated.View style={[styles.progressFill, { width: progressWidth }]} />
+          </View>
         </Animated.View>
       </Animated.View>
     </Modal>
@@ -142,42 +158,43 @@ export function IntroDialog() {
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(6, 20, 11, 0.72)',
+    backgroundColor: 'rgba(6, 20, 11, 0.76)',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 20,
+    padding: 16,
     ...(Platform.OS === 'web'
       ? ({
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
         } as any)
       : null),
   },
   card: {
-    aspectRatio: 9 / 16,
+    aspectRatio: 5 / 4,
     borderRadius: radius.lg,
     overflow: 'hidden',
-    backgroundColor: '#162819',
+    backgroundColor: '#132416',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.25)',
     position: 'relative',
     ...shadow.card,
   },
-  cardDesktop: {
-    width: 360,
-    maxHeight: Platform.OS === 'web' ? ('84vh' as any) : 640,
+  cardLaptop: {
+    width: 740,
+    maxWidth: '90%',
+    maxHeight: Platform.OS === 'web' ? ('84vh' as any) : 580,
   },
   cardMobile: {
-    width: '84%',
-    maxWidth: 340,
-    maxHeight: Platform.OS === 'web' ? ('78vh' as any) : 560,
+    width: '94%',
+    maxWidth: 480,
+    maxHeight: Platform.OS === 'web' ? ('76vh' as any) : 380,
   },
   loaderWrap: {
     ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 5,
-    backgroundColor: '#162819',
+    backgroundColor: 'rgba(19, 36, 22, 0.9)',
   },
   media: {
     width: '100%',
@@ -190,11 +207,24 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: 'rgba(0, 0, 0, 0.48)',
+    backgroundColor: 'rgba(0, 0, 0, 0.55)',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
+    borderColor: 'rgba(255, 255, 255, 0.35)',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 10,
+  },
+  progressTrack: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 3,
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    zIndex: 10,
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: '#4ADE80',
   },
 });
