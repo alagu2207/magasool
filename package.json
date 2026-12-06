@@ -5,6 +5,9 @@
   "dependencies": {
     "@expo/metro-runtime": "~56.0.15",
     "@expo/vector-icons": "^15.0.2",
+    "@types/d3-geo": "^3.1.1",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
     "expo": "~56.0.11",
     "expo-font": "~56.0.7",
     "expo-linear-gradient": "~56.0.4",
@@ -12,7 +15,9 @@
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.85.3",
-    "react-native-web": "^0.21.2"
+    "react-native-web": "^0.21.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@types/react": "~19.2.2",

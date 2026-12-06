@@ -1,58 +1,32 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
-import { colors } from '../theme';
+import { Image, StyleSheet } from 'react-native';
+
+const LOGO_ASPECT = 1217 / 1103;
 
 type Props = {
-  /** 'light' = on a light background (header), 'dark' = on a dark background (footer) */
+  /** 'light' = over light surfaces, 'dark' = over dark/hero surfaces */
   tone?: 'light' | 'dark';
-  /** Rendered height of emblem in px. */
+  /** Rendered height of the logo in px. */
   height?: number;
   showTagline?: boolean;
 };
 
-export function Logo({ tone = 'light', height = 44, showTagline = true }: Props) {
+export function Logo({ tone = 'light', height = 64 }: Props) {
   const isDark = tone === 'dark';
-  const textColor = isDark ? colors.white : colors.ink;
-  const subColor = isDark ? 'rgba(255,255,255,0.75)' : colors.greenDeep;
+  const width = Math.round(height * LOGO_ASPECT);
 
   return (
-    <View style={styles.container}>
-      <Image
-        source={require('../../assets/logo-mark.png')}
-        style={{ width: height, height, marginRight: 10 }}
-        resizeMode="contain"
-        accessibilityLabel="Magasool logo emblem"
-      />
-      <View style={styles.textWrap}>
-        <Text style={[styles.brandName, { color: textColor, fontSize: Math.round(height * 0.44) }]}>
-          MAGASOOL
-        </Text>
-        {showTagline && (
-          <Text style={[styles.tagline, { color: subColor, fontSize: Math.max(Math.round(height * 0.23), 10) }]}>
-            Fresh Produce. Global Reach.
-          </Text>
-        )}
-      </View>
-    </View>
+    <Image
+      source={isDark ? require('../../assets/logo-dark.png') : require('../../assets/logo.png')}
+      style={[styles.img, { width, height }]}
+      resizeMode="contain"
+      accessibilityLabel="Magasool — Green. Fresh. Candor."
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  textWrap: {
-    justifyContent: 'center',
-  },
-  brandName: {
-    fontWeight: '900',
-    letterSpacing: 1.2,
-    lineHeight: 22,
-  },
-  tagline: {
-    fontWeight: '600',
-    letterSpacing: 0.2,
-    marginTop: 1,
+  img: {
+    backgroundColor: 'transparent',
   },
 });

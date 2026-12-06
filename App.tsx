@@ -40,7 +40,9 @@ import { TermsPage } from './src/sections/TermsPage';
 import { PrivacyPolicy } from './src/sections/PrivacyPolicy';
 import { FormModalProvider } from './src/forms/FormModalProvider';
 import { NavProvider, useNav } from './src/nav/NavProvider';
+import { useResponsive } from './src/hooks/useResponsive';
 import { CustomCursor } from './src/ui/CustomCursor';
+import { IntroDialog } from './src/ui/IntroDialog';
 import { Reveal } from './src/ui/Reveal';
 import { initAnalytics, trackPageView } from './src/analytics/analytics';
 
@@ -72,7 +74,9 @@ function Home() {
 
 function AppShell() {
   const { route } = useNav();
+  const { isMobile } = useResponsive();
   const scrollRef = useRef<ScrollView>(null);
+  const [scrolled, setScrolled] = React.useState(false);
 
   // Boot the analytics SDKs once, after the first render.
   useEffect(() => {
@@ -82,21 +86,31 @@ function AppShell() {
   // Jump to the top whenever the page changes, and report the page view.
   useEffect(() => {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
+    setScrolled(false);
     const info = PAGE_INFO[route] ?? { path: `/${route}`, title: route };
     trackPageView(info.path, info.title);
   }, [route]);
 
+  const handleScroll = (e: any) => {
+    const y = e?.nativeEvent?.contentOffset?.y ?? 0;
+    const isNowScrolled = y > 24;
+    setScrolled((prev) => (prev === isNowScrolled ? prev : isNowScrolled));
+  };
+
   return (
     <View style={styles.root}>
-      <StatusBar style="dark" />
+      <StatusBar style={route === 'home' && !scrolled ? 'light' : 'dark'} />
       <CustomCursor />
+      <IntroDialog />
       <ScrollView
         ref={scrollRef}
         style={styles.scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
       >
-        <Header />
+        {route !== 'home' && <View style={{ height: isMobile ? 164 : 224 }} />}
         {route === 'privacy' ? (
           <PrivacyPolicy />
         ) : route === 'about' ? (
@@ -112,6 +126,10 @@ function AppShell() {
         )}
         <Footer />
       </ScrollView>
+      <Header
+        scrolled={scrolled}
+        onScrollTop={() => scrollRef.current?.scrollTo({ y: 0, animated: true })}
+      />
     </View>
   );
 }

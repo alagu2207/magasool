@@ -78,7 +78,7 @@ export function Footer() {
         <View style={[styles.mainRow, stack && styles.mainRowStack]}>
           {/* Brand Column */}
           <View style={[styles.brandCol, stack && styles.brandColStack]}>
-            <Logo tone="dark" height={38} showTagline={true} />
+            <Logo tone="dark" height={120} showTagline={true} />
             <Text style={styles.brandAbout}>{FOOTER.about}</Text>
             <View style={styles.socialRow}>
               {FOOTER.socials.map((s) => (

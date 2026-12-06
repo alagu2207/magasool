@@ -50,8 +50,8 @@ export const radius = {
 } as const;
 
 export const layout = {
-  maxWidth: 1480,
-  gutter: 24,
+  maxWidth: 1680,
+  gutter: 28,
 } as const;
 
 export const shadow = {

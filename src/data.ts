@@ -67,7 +67,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     available: 'Year Round',
     price: '$[Price] / MT',
     moq: 'MOQ: [XX] MT',
-    image: require('../assets/mockup/prod-onion.png'),
+    image: require('../assets/products/red-onion.jpg'),
   },
   {
     id: 'tomato',
@@ -77,7 +77,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     available: 'Year Round',
     price: '$[Price] / kg',
     moq: 'MOQ: [XX] kg',
-    image: require('../assets/mockup/prod-tomato.png'),
+    image: require('../assets/products/tomato.jpg'),
   },
   {
     id: 'green-chilli',
@@ -87,7 +87,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     available: 'Year Round',
     price: '$[Price] / kg',
     moq: 'MOQ: [XX] kg',
-    image: require('../assets/mockup/prod-chilli.png'),
+    image: require('../assets/products/green-chilli.jpg'),
   },
   {
     id: 'greens',
@@ -97,7 +97,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     available: 'Year Round',
     price: '$[Price] / kg',
     moq: 'MOQ: [XX] kg',
-    image: require('../assets/mockup/prod-greens.png'),
+    image: require('../assets/products/keerai.jpg'),
   },
   {
     id: 'mango',
@@ -107,7 +107,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     available: 'Seasonal',
     price: '$[Price] / kg',
     moq: 'MOQ: [XX] kg',
-    image: require('../assets/mockup/prod-mango.png'),
+    image: require('../assets/products/mango.jpg'),
   },
   {
     id: 'banana',
@@ -117,7 +117,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     available: 'Year Round',
     price: '$[Price] / MT',
     moq: 'MOQ: [XX] MT',
-    image: require('../assets/mockup/prod-banana.png'),
+    image: require('../assets/products/banana-hd.jpg'),
   },
   {
     id: 'papaya',
@@ -127,7 +127,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     available: 'Year Round',
     price: '$[Price] / kg',
     moq: 'MOQ: [XX] kg',
-    image: require('../assets/mockup/prod-papaya.png'),
+    image: require('../assets/products/papaya.jpg'),
   },
   {
     id: 'green-mugwort',
@@ -137,7 +137,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     available: 'Seasonal',
     price: '$[Price] / kg',
     moq: 'MOQ: [XX] kg',
-    image: require('../assets/mockup/prod-mugwort.png'),
+    image: require('../assets/products/mugwort.jpg'),
   },
   {
     id: 'cockscomb',
@@ -147,7 +147,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     available: 'Seasonal',
     price: '$[Price] / kg',
     moq: 'MOQ: [XX] kg',
-    image: require('../assets/mockup/prod-cockscomb.png'),
+    image: require('../assets/products/cockscomb.jpg'),
   },
   {
     id: 'indian-oleander',
@@ -157,7 +157,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     available: 'Year Round',
     price: '$[Price] / kg',
     moq: 'MOQ: [XX] kg',
-    image: require('../assets/mockup/prod-oleander.png'),
+    image: require('../assets/products/oleander.jpg'),
   },
 ];
 

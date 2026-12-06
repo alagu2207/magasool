@@ -60,44 +60,41 @@ export function Hero() {
     openForm('buyer');
   };
 
-  // Full first screen height (exact viewport height minus header)
-  // On desktop/windows: calc(100vh - 72px)
-  // On phone: calc(100vh - 65px)
-  const headerHeight = isMobile ? 65 : 72;
+  // Full first screen height (exact 100vh so the transparent navbar floats cleanly over the hero image)
   const heroMinHeight = Platform.OS === 'web'
-    ? (`calc(100vh - ${headerHeight}px)` as any)
-    : (windowHeight ? windowHeight - headerHeight : 680);
+    ? ('100vh' as any)
+    : (windowHeight || 720);
 
   return (
-    <View style={[styles.section, { minHeight: heroMinHeight }]} nativeID="home">
+    <View style={[styles.section, { minHeight: heroMinHeight, paddingTop: isMobile ? 184 : 252 }]} nativeID="home">
       {/* =========================================================================
           1. FULL SCREEN IMAGE (Covering 100% of the first page on Windows & Phone)
           ========================================================================= */}
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
         <Image
-          source={require('../../assets/mockup/hero-visual.png')}
+          source={require('../../assets/hero-bg.jpg')}
           style={styles.fullScreenImage}
           resizeMode="cover"
-          accessibilityLabel="Magasool global agricultural exports illustration"
+          accessibilityLabel="Magasool global agricultural exports from farm to port and air cargo"
         />
 
         {/* Responsive gradient overlay:
-            - Desktop: Left-to-right gradient for contrast behind headlines while produce shines on the right
+            - Desktop: Left-to-right gradient for crisp headline readability while farm, packing line, ship & plane shine on the right
             - Mobile: Top-to-bottom gradient for full portrait readability */}
         <LinearGradient
           colors={
             isMobile
               ? [
-                  'rgba(6, 20, 11, 0.94)',
-                  'rgba(6, 20, 11, 0.84)',
-                  'rgba(6, 20, 11, 0.65)',
-                  'rgba(6, 20, 11, 0.45)',
+                  'rgba(6, 20, 11, 0.90)',
+                  'rgba(6, 20, 11, 0.78)',
+                  'rgba(6, 20, 11, 0.56)',
+                  'rgba(6, 20, 11, 0.35)',
                 ]
               : [
-                  'rgba(6, 20, 11, 0.94)',
-                  'rgba(6, 20, 11, 0.82)',
-                  'rgba(6, 20, 11, 0.50)',
-                  'rgba(6, 20, 11, 0.25)',
+                  'rgba(6, 20, 11, 0.88)',
+                  'rgba(6, 20, 11, 0.68)',
+                  'rgba(6, 20, 11, 0.32)',
+                  'rgba(6, 20, 11, 0.08)',
                 ]
           }
           start={isMobile ? { x: 0, y: 0 } : { x: 0, y: 0.5 }}
@@ -191,6 +188,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#08170D',
     paddingVertical: 40,
+    paddingBottom: 68,
     marginHorizontal: 0,
   },
   fullScreenImage: {

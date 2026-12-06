@@ -195,9 +195,9 @@ export function ProduceAndEnquiry() {
                   >
                     <Ionicons
                       name={iconName as any}
-                      size={14}
+                      size={17}
                       color={isActive ? colors.white : colors.body}
-                      style={{ marginRight: 5 }}
+                      style={{ marginRight: 7 }}
                     />
                     <Text style={[styles.filterText, isActive && styles.filterTextActive]}>{cat}</Text>
                   </Pressable>
@@ -205,10 +205,16 @@ export function ProduceAndEnquiry() {
               })}
             </View>
 
-            {/* Product Grid: 5 columns on desktop, wrap on smaller */}
+            {/* Product Grid: 3 big columns on desktop/tablet, 2 on mobile */}
             <View style={styles.productGrid}>
               {filteredItems.map((prod) => (
-                <View key={prod.id} style={styles.productCardWrap}>
+                <View
+                  key={prod.id}
+                  style={[
+                    styles.productCardWrap,
+                    { width: isMobile ? '50%' : '33.333%' },
+                  ]}
+                >
                   <View style={styles.productCard}>
                     <View style={styles.cardThumbWrap}>
                       <Image
@@ -229,12 +235,12 @@ export function ProduceAndEnquiry() {
                     </Text>
 
                     <View style={styles.metaRow}>
-                      <Ionicons name="location-outline" size={11} color={colors.green} style={{ marginRight: 3 }} />
+                      <Ionicons name="location-outline" size={14} color={colors.green} style={{ marginRight: 5 }} />
                       <Text style={styles.metaText}>Origin: {prod.origin}</Text>
                     </View>
 
                     <View style={styles.metaRow}>
-                      <Ionicons name="calendar-outline" size={11} color={colors.green} style={{ marginRight: 3 }} />
+                      <Ionicons name="calendar-outline" size={14} color={colors.green} style={{ marginRight: 5 }} />
                       <Text style={styles.metaText}>Available: {prod.available}</Text>
                     </View>
 
@@ -267,7 +273,7 @@ export function ProduceAndEnquiry() {
               <Button
                 label="View All Products"
                 variant="green-outline"
-                size="sm"
+                size="md"
                 icon="arrow-forward"
                 iconPosition="right"
                 onPress={() => setSelectedCategory('All Products')}
@@ -313,11 +319,11 @@ export function ProduceAndEnquiry() {
 
                   {/* 1. Buyer Information */}
                   <View style={styles.sectionHeaderWrap}>
-                    <Ionicons name="person-circle-outline" size={16} color={colors.greenDeep} style={{ marginRight: 6 }} />
+                    <Ionicons name="person-circle-outline" size={20} color={colors.greenDeep} style={{ marginRight: 8 }} />
                     <Text style={styles.formSectionHeader}>Buyer Information</Text>
                   </View>
 
-                  <View style={styles.formGrid2}>
+                  <View style={[styles.formGrid2, isMobile && styles.formGridStack]}>
                     <View style={styles.fieldWrap}>
                       <Text style={styles.label}>Company / Business Name *</Text>
                       <TextInput
@@ -340,7 +346,7 @@ export function ProduceAndEnquiry() {
                     </View>
                   </View>
 
-                  <View style={styles.formGrid2}>
+                  <View style={[styles.formGrid2, isMobile && styles.formGridStack]}>
                     <View style={styles.fieldWrap}>
                       <Text style={styles.label}>Business Email *</Text>
                       <TextInput
@@ -395,12 +401,12 @@ export function ProduceAndEnquiry() {
                   </View>
 
                   {/* 2. Product Requirements */}
-                  <View style={[styles.sectionHeaderWrap, { marginTop: 14 }]}>
-                    <Ionicons name="cube-outline" size={16} color={colors.greenDeep} style={{ marginRight: 6 }} />
+                  <View style={[styles.sectionHeaderWrap, { marginTop: 18 }]}>
+                    <Ionicons name="cube-outline" size={20} color={colors.greenDeep} style={{ marginRight: 8 }} />
                     <Text style={styles.formSectionHeader}>Product Requirements</Text>
                   </View>
 
-                  <View style={styles.formGrid3}>
+                  <View style={[styles.formGrid3, isMobile && styles.formGridStack]}>
                     <View style={styles.fieldWrap}>
                       <Text style={styles.label}>Product Category *</Text>
                       {Platform.OS === 'web' ? (
@@ -445,7 +451,7 @@ export function ProduceAndEnquiry() {
                     </View>
                   </View>
 
-                  <View style={styles.formGrid2}>
+                  <View style={[styles.formGrid2, isMobile && styles.formGridStack]}>
                     <View style={styles.fieldWrap}>
                       <Text style={styles.label}>Unit *</Text>
                       {Platform.OS === 'web' ? (
@@ -493,12 +499,12 @@ export function ProduceAndEnquiry() {
                   </View>
 
                   {/* 3. Shipping Requirements */}
-                  <View style={[styles.sectionHeaderWrap, { marginTop: 14 }]}>
-                    <Ionicons name="boat-outline" size={16} color={colors.greenDeep} style={{ marginRight: 6 }} />
+                  <View style={[styles.sectionHeaderWrap, { marginTop: 18 }]}>
+                    <Ionicons name="boat-outline" size={20} color={colors.greenDeep} style={{ marginRight: 8 }} />
                     <Text style={styles.formSectionHeader}>Shipping Requirements</Text>
                   </View>
 
-                  <View style={styles.formGrid2}>
+                  <View style={[styles.formGrid2, isMobile && styles.formGridStack]}>
                     <View style={styles.fieldWrap}>
                       <Text style={styles.label}>Destination Country *</Text>
                       {Platform.OS === 'web' ? (
@@ -533,7 +539,7 @@ export function ProduceAndEnquiry() {
                     </View>
                   </View>
 
-                  <View style={styles.formGrid2}>
+                  <View style={[styles.formGrid2, isMobile && styles.formGridStack]}>
                     <View style={styles.fieldWrap}>
                       <Text style={styles.label}>Preferred Packaging</Text>
                       {Platform.OS === 'web' ? (
@@ -569,12 +575,12 @@ export function ProduceAndEnquiry() {
                   </View>
 
                   {/* 4. Additional Details */}
-                  <View style={[styles.sectionHeaderWrap, { marginTop: 14 }]}>
-                    <Ionicons name="document-text-outline" size={16} color={colors.greenDeep} style={{ marginRight: 6 }} />
+                  <View style={[styles.sectionHeaderWrap, { marginTop: 18 }]}>
+                    <Ionicons name="document-text-outline" size={20} color={colors.greenDeep} style={{ marginRight: 8 }} />
                     <Text style={styles.formSectionHeader}>Additional Details</Text>
                   </View>
 
-                  <View style={styles.formGrid2}>
+                  <View style={[styles.formGrid2, isMobile && styles.formGridStack]}>
                     <View style={styles.fieldWrap}>
                       <Text style={styles.label}>Quality / Grade Requirements</Text>
                       <TextInput
@@ -610,7 +616,7 @@ export function ProduceAndEnquiry() {
 
                   {/* Privacy reassurance */}
                   <View style={styles.privacyNoteRow}>
-                    <Ionicons name="lock-closed-outline" size={13} color={colors.greenDeep} style={{ marginRight: 5 }} />
+                    <Ionicons name="lock-closed-outline" size={15} color={colors.greenDeep} style={{ marginRight: 6 }} />
                     <Text style={styles.privacyNoteText}>
                       Your business information will only be used to respond to your enquiry.
                     </Text>
@@ -687,12 +693,12 @@ export function ProduceAndEnquiry() {
 
 const webSelectStyle = {
   width: '100%',
-  padding: '7px 10px',
-  borderRadius: '6px',
+  padding: '11px 12px',
+  borderRadius: '8px',
   border: '1px solid #D5E4D8',
   backgroundColor: '#FFFFFF',
   color: colors.ink,
-  fontSize: '12px',
+  fontSize: '14.5px',
   outline: 'none',
   fontFamily: 'inherit',
 };
@@ -700,57 +706,57 @@ const webSelectStyle = {
 const styles = StyleSheet.create({
   section: {
     backgroundColor: '#FFFFFF',
-    paddingVertical: 56,
+    paddingVertical: 64,
   },
   splitRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    gap: 28 as unknown as number,
+    gap: 36 as unknown as number,
   },
   splitRowStack: {
     flexDirection: 'column',
-    gap: 36 as unknown as number,
+    gap: 40 as unknown as number,
   },
   produceCol: {
-    flex: 1.45,
+    flex: 1.35,
   },
   formCol: {
-    flex: 1.15,
+    flex: 1.05,
   },
   colFull: {
     width: '100%',
   },
   produceHeader: {
-    marginBottom: 18,
+    marginBottom: 22,
   },
   sectionTitle: {
-    fontSize: 26,
+    fontSize: 34,
     fontWeight: '900',
     color: colors.ink,
-    letterSpacing: -0.3,
-    marginBottom: 6,
+    letterSpacing: -0.4,
+    marginBottom: 8,
   },
   titleGreen: {
     color: colors.greenDeep,
   },
   sectionSubtitle: {
-    fontSize: 13,
+    fontSize: 16,
     color: colors.body,
-    lineHeight: 19,
+    lineHeight: 24,
   },
   filterRow: {
     flexDirection: 'row',
     alignItems: 'center',
     flexWrap: 'wrap',
-    gap: 8 as unknown as number,
-    marginBottom: 20,
+    gap: 10 as unknown as number,
+    marginBottom: 24,
   },
   filterPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 6,
-    paddingHorizontal: 12,
+    paddingVertical: 9,
+    paddingHorizontal: 16,
     borderRadius: radius.pill,
     backgroundColor: '#F3F6F4',
     borderWidth: 1,
@@ -761,7 +767,7 @@ const styles = StyleSheet.create({
     borderColor: colors.greenDeep,
   },
   filterText: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '600',
     color: colors.body,
   },
@@ -772,29 +778,28 @@ const styles = StyleSheet.create({
   productGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginHorizontal: -4,
+    marginHorizontal: -8,
   },
   productCardWrap: {
-    width: '20%', // 5 columns on desktop
-    minWidth: 105,
-    paddingHorizontal: 4,
-    marginBottom: 12,
+    width: '33.333%',
+    paddingHorizontal: 8,
+    marginBottom: 16,
   },
   productCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: radius.sm,
+    borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: '#E8EFEA',
-    padding: 7,
+    borderColor: '#E4EDE6',
+    padding: 13,
     ...shadow.soft,
   },
   cardThumbWrap: {
     width: '100%',
     aspectRatio: 1,
-    borderRadius: 6,
+    borderRadius: 9,
     overflow: 'hidden',
     backgroundColor: '#F4F7F4',
-    marginBottom: 6,
+    marginBottom: 10,
   },
   cardThumb: {
     width: '100%',
@@ -802,97 +807,97 @@ const styles = StyleSheet.create({
   },
   categoryBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: '#F0F3F1',
-    borderRadius: 4,
-    paddingHorizontal: 4,
-    paddingVertical: 1.5,
-    marginBottom: 4,
+    backgroundColor: '#EEF5F0',
+    borderRadius: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginBottom: 7,
   },
   categoryBadgeText: {
-    fontSize: 9,
+    fontSize: 11.5,
     fontWeight: '700',
-    color: colors.muted,
+    color: colors.greenDeep,
   },
   prodName: {
-    fontSize: 12,
+    fontSize: 16.5,
     fontWeight: '800',
     color: colors.ink,
-    marginBottom: 3,
+    marginBottom: 6,
   },
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 2,
+    marginBottom: 4,
   },
   metaText: {
-    fontSize: 9.5,
+    fontSize: 13,
     color: colors.body,
   },
   priceTag: {
-    fontSize: 11.5,
+    fontSize: 15.5,
     fontWeight: '800',
     color: colors.greenDeep,
-    marginTop: 4,
+    marginTop: 6,
   },
   moqText: {
-    fontSize: 9,
+    fontSize: 12.5,
     color: colors.muted,
-    marginBottom: 6,
+    marginBottom: 10,
   },
   cardActions: {
-    gap: 4 as unknown as number,
+    gap: 7 as unknown as number,
   },
   btnDetails: {
-    paddingVertical: 4,
-    borderRadius: 4,
+    paddingVertical: 9,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#D4E2D7',
+    borderColor: '#CFE0D3',
     alignItems: 'center',
     justifyContent: 'center',
   },
   btnDetailsText: {
-    fontSize: 9.5,
-    fontWeight: '600',
+    fontSize: 13,
+    fontWeight: '700',
     color: colors.ink,
   },
   btnEnquire: {
-    paddingVertical: 4.5,
-    borderRadius: 4,
+    paddingVertical: 9.5,
+    borderRadius: 8,
     backgroundColor: colors.orange,
     alignItems: 'center',
     justifyContent: 'center',
   },
   btnEnquireText: {
-    fontSize: 9.5,
+    fontSize: 13,
     fontWeight: '700',
     color: colors.white,
   },
   viewAllWrap: {
     alignItems: 'center',
-    marginTop: 14,
+    marginTop: 18,
   },
 
   /* RFQ Form Styles */
   formCard: {
     backgroundColor: '#F4FAF5',
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: '#D2E6D7',
-    padding: 22,
+    padding: 28,
     ...shadow.soft,
   },
   formTitle: {
-    fontSize: 20,
+    fontSize: 28,
     fontWeight: '900',
     color: colors.ink,
-    marginBottom: 6,
-    letterSpacing: -0.2,
+    marginBottom: 8,
+    letterSpacing: -0.3,
   },
   formSubtitle: {
-    fontSize: 12,
+    fontSize: 15,
     color: colors.body,
-    lineHeight: 17,
-    marginBottom: 16,
+    lineHeight: 22,
+    marginBottom: 22,
   },
   formFields: {},
   errorBanner: {
@@ -901,87 +906,90 @@ const styles = StyleSheet.create({
     backgroundColor: '#FEE2E2',
     borderWidth: 1,
     borderColor: '#FCA5A5',
-    padding: 8,
-    borderRadius: 6,
-    marginBottom: 12,
+    padding: 12,
+    borderRadius: 8,
+    marginBottom: 16,
   },
   errorText: {
     color: '#B91C1C',
-    fontSize: 11.5,
+    fontSize: 13.5,
     fontWeight: '600',
   },
   sectionHeaderWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 12,
   },
   formSectionHeader: {
-    fontSize: 12.5,
+    fontSize: 16,
     fontWeight: '800',
     color: colors.ink,
   },
   formGrid2: {
     flexDirection: 'row',
-    gap: 10 as unknown as number,
-    marginBottom: 8,
+    gap: 14 as unknown as number,
+    marginBottom: 14,
   },
   formGrid3: {
     flexDirection: 'row',
-    gap: 8 as unknown as number,
-    marginBottom: 8,
+    gap: 12 as unknown as number,
+    marginBottom: 14,
+  },
+  formGridStack: {
+    flexDirection: 'column',
   },
   fieldWrap: {
     flex: 1,
   },
   label: {
-    fontSize: 10.5,
+    fontSize: 13.5,
     fontWeight: '700',
     color: colors.ink,
-    marginBottom: 3,
+    marginBottom: 6,
   },
   input: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: '#D5E4D8',
-    borderRadius: 6,
-    paddingHorizontal: 9,
-    paddingVertical: 6,
-    fontSize: 11.5,
+    borderRadius: 8,
+    paddingHorizontal: 13,
+    paddingVertical: 11,
+    fontSize: 14.5,
     color: colors.ink,
   },
   phoneRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6 as unknown as number,
+    gap: 8 as unknown as number,
   },
   phoneCodeWrap: {
     backgroundColor: '#EAF4EC',
     borderWidth: 1,
     borderColor: '#D5E4D8',
-    borderRadius: 6,
-    paddingHorizontal: 9,
-    paddingVertical: 7,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
     alignItems: 'center',
     justifyContent: 'center',
   },
   phoneCodeText: {
-    fontSize: 11.5,
+    fontSize: 14.5,
     fontWeight: '700',
     color: colors.ink,
   },
   submitBtn: {
     backgroundColor: colors.orange,
     borderRadius: radius.pill,
-    paddingVertical: 12,
+    paddingVertical: 15,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 14,
-    marginBottom: 10,
+    marginTop: 18,
+    marginBottom: 12,
     ...shadow.soft,
   },
   submitBtnText: {
     color: colors.white,
-    fontSize: 14,
+    fontSize: 16.5,
     fontWeight: '800',
     letterSpacing: 0.3,
   },
@@ -991,29 +999,29 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   privacyNoteText: {
-    fontSize: 10.5,
+    fontSize: 13,
     color: colors.muted,
   },
   successBox: {
     alignItems: 'center',
-    paddingVertical: 28,
-    paddingHorizontal: 12,
+    paddingVertical: 32,
+    paddingHorizontal: 16,
   },
   successIconWrap: {
-    marginBottom: 12,
+    marginBottom: 14,
   },
   successTitle: {
-    fontSize: 18,
+    fontSize: 22,
     fontWeight: '900',
     color: colors.ink,
-    marginBottom: 8,
+    marginBottom: 10,
   },
   successDesc: {
-    fontSize: 12.5,
-    lineHeight: 19,
+    fontSize: 15,
+    lineHeight: 22,
     color: colors.body,
     textAlign: 'center',
-    maxWidth: 380,
+    maxWidth: 440,
   },
 
   /* Modal */
@@ -1026,20 +1034,20 @@ const styles = StyleSheet.create({
   },
   modalBox: {
     backgroundColor: '#FFFFFF',
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     width: '100%',
-    maxWidth: 420,
-    padding: 20,
+    maxWidth: 500,
+    padding: 24,
     ...shadow.card,
   },
   modalHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 14,
+    marginBottom: 16,
   },
   modalTitle: {
-    fontSize: 18,
+    fontSize: 22,
     fontWeight: '900',
     color: colors.ink,
   },
@@ -1048,12 +1056,12 @@ const styles = StyleSheet.create({
   },
   modalBody: {
     flexDirection: 'row',
-    gap: 16 as unknown as number,
-    marginBottom: 20,
+    gap: 18 as unknown as number,
+    marginBottom: 22,
   },
   modalThumb: {
-    width: 100,
-    height: 100,
+    width: 124,
+    height: 124,
     borderRadius: radius.sm,
     backgroundColor: '#F3F6F4',
   },
@@ -1063,35 +1071,35 @@ const styles = StyleSheet.create({
   modalBadge: {
     alignSelf: 'flex-start',
     backgroundColor: colors.greenSoft,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 4,
-    marginBottom: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 5,
+    marginBottom: 8,
   },
   modalBadgeText: {
-    fontSize: 10.5,
+    fontSize: 12.5,
     fontWeight: '700',
     color: colors.greenDeep,
   },
   modalMeta: {
-    fontSize: 11.5,
+    fontSize: 14,
     color: colors.body,
-    marginBottom: 2,
+    marginBottom: 4,
   },
   modalPrice: {
-    fontSize: 14,
+    fontSize: 17,
     fontWeight: '800',
     color: colors.greenDeep,
-    marginTop: 4,
+    marginTop: 6,
   },
   modalMoq: {
-    fontSize: 11,
+    fontSize: 13,
     color: colors.muted,
-    marginBottom: 8,
+    marginBottom: 10,
   },
   modalDesc: {
-    fontSize: 11.5,
-    lineHeight: 16,
+    fontSize: 13.5,
+    lineHeight: 20,
     color: colors.body,
   },
   modalFooter: {
