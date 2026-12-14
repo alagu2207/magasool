@@ -11,16 +11,21 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useResponsive } from '../hooks/useResponsive';
 
-const INTRO_GIF = require('../../assets/intro.gif');
+const INTRO_MOBILE_GIF = require('../../assets/intro.gif');
+const INTRO_WEB_GIF = require('../../assets/intro-web.gif');
 
-/** Exact playback duration (ms) of assets/intro.gif (10.00s) before auto-closing. */
+/** Exact playback duration (ms) of both intro GIFs (10.00s) before auto-closing. */
 const AUTO_CLOSE_AFTER_LOAD_MS = 10000;
 
 /** Safety fallback (ms) if onLoad fails or network is slow. */
 const FALLBACK_CLOSE_MS = 18000;
 
 export function IntroDialog() {
+  const { isMobile } = useResponsive();
+  const gifSource = isMobile ? INTRO_MOBILE_GIF : INTRO_WEB_GIF;
+
   const [visible, setVisible] = useState(true);
   const [loaded, setLoaded] = useState(false);
 
@@ -96,7 +101,7 @@ export function IntroDialog() {
         {/* Full-screen ambient blurred fill matching the live GIF */}
         <View style={styles.ambientWrap} pointerEvents="none">
           <Image
-            source={INTRO_GIF}
+            source={gifSource}
             style={[
               styles.ambientImg,
               Platform.OS === 'web'
@@ -113,9 +118,9 @@ export function IntroDialog() {
           </View>
         )}
 
-        {/* Full-screen uncropped original GIF (nothing cut left, right, top, or bottom) */}
+        {/* Full-screen uncropped GIF (16:9 website GIF on desktop, 9:16 mobile GIF on phone) */}
         <Image
-          source={INTRO_GIF}
+          source={gifSource}
           style={styles.media}
           resizeMode="contain"
           onLoad={handleMediaLoad}

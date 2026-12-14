@@ -51,8 +51,21 @@ farmers, one for buyers — to keep them in separate sheets.
 
 Until the ids are filled in, the form shows a "not configured" message instead of submitting.
 
-> The old email backend in `server/` is **no longer used** by the site. It's kept for
-> reference — delete the `server/` folder if you don't want it.
+## Enquiry forms → SMTP Mail Server + Google Forms
+
+- **Homepage RFQ Enquiry form** (`src/sections/ProduceAndEnquiry.tsx`) submits via SMTP (`POST /api/submit`, type `rfq`).
+- **Farmer / Buyer / Contact modal forms** (`src/forms/FormModal.tsx`) submit to both **Google Forms** and the **SMTP mail backend** (`server/`).
+
+### Run the SMTP mail server
+
+```bash
+cd server
+npm install
+cp .env.example .env   # fill in SMTP_HOST, SMTP_USER, SMTP_PASS, NOTIFY_EMAIL
+npm run dev
+```
+
+When `SMTP_HOST` is blank, `server/` runs in **dev mode** (logs email payloads to the console instead of sending real mail). Set `EXPO_PUBLIC_API_URL` in the root `.env` (see `.env.example`) when deploying the static site against a hosted mail server.
 
 ## Structure
 
@@ -64,10 +77,10 @@ src/
   hooks/useResponsive.ts    isMobile / isTablet / isDesktop breakpoints
   ui/                       Container, Button, SectionHeading, Logo
   forms/                    fields.ts, FormModal.tsx, FormModalProvider.tsx,
-                            googleForms.ts  ← put your Google Form ids here
-  sections/                 Header, Hero, HowItWorks, StatsBar,
+                            googleForms.ts, mailApi.ts
+  sections/                 Header, Hero, HowItWorks, ProduceAndEnquiry, StatsBar,
                             WhyChoose, Testimonials, CTABanner, Footer
-server/                     (legacy, unused) Express + nodemailer mail backend
+server/                     Express + nodemailer SMTP mail backend
 ```
 
 ## Notes

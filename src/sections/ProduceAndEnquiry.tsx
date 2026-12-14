@@ -15,6 +15,7 @@ import { Container } from '../ui/Container';
 import { Button } from '../ui/Button';
 import { useResponsive } from '../hooks/useResponsive';
 import { trackEvent } from '../analytics/analytics';
+import { sendFormMail } from '../forms/mailApi';
 import {
   PRODUCE_CATEGORIES,
   PRODUCE_ITEMS,
@@ -121,9 +122,19 @@ export function ProduceAndEnquiry() {
     }
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    if (submitting) return;
+
     if (!company.trim() || !contactName.trim() || !email.trim() || !phone.trim()) {
       setErrorMessage('Please fill in required buyer details (Company, Name, Email, Phone).');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorMessage('Please enter a valid business email address.');
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 7) {
+      setErrorMessage('Please enter a valid mobile / WhatsApp number.');
       return;
     }
     if (!prodName.trim() || !quantity.trim()) {
@@ -134,28 +145,63 @@ export function ProduceAndEnquiry() {
     setSubmitting(true);
     setErrorMessage('');
 
-    setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted(true);
-      trackEvent('rfq_submitted', {
-        company,
-        product: prodName,
-        quantity,
-        country: destCountry,
+    try {
+      await sendFormMail('rfq', {
+        company: company.trim(),
+        contactName: contactName.trim(),
+        email: email.trim(),
+        country,
+        phone: `${phoneCode} ${phone.trim()}`,
+        prodCategory,
+        prodName: prodName.trim(),
+        quantity: quantity.trim(),
+        unit,
+        frequency,
+        destCountry,
+        destPort: destPort.trim(),
+        packaging,
+        deliveryDate: deliveryDate.trim(),
+        qualityGrade: qualityGrade.trim(),
+        notes: notes.trim(),
       });
-    }, 900);
+
+      setSubmitted(true);
+      trackEvent(
+        'rfq_submitted',
+        {
+          company,
+          product: prodName,
+          quantity,
+          country: destCountry,
+        },
+        'Lead',
+      );
+    } catch (e: any) {
+      trackEvent('rfq_submit_error', { product: prodName });
+      setErrorMessage(e?.message || 'Failed to send enquiry. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetForm = () => {
     setCompany('');
     setContactName('');
     setEmail('');
+    setCountry(COUNTRIES[0]);
     setPhone('');
+    setProdCategory(CATEGORIES_LIST[0]);
     setProdName('');
     setQuantity('');
+    setUnit(UNITS[0]);
+    setFrequency(FREQUENCIES[0]);
+    setDestCountry(COUNTRIES[0]);
     setDestPort('');
+    setPackaging(PACKAGING_OPTIONS[0]);
+    setDeliveryDate('');
     setQualityGrade('');
     setNotes('');
+    setErrorMessage('');
     setSubmitted(false);
   };
 
@@ -605,8 +651,9 @@ export function ProduceAndEnquiry() {
 
                   {/* Submit Button */}
                   <Pressable
-                    style={styles.submitBtn}
+                    style={[styles.submitBtn, submitting && { opacity: 0.7 }]}
                     onPress={handleSubmit}
+                    disabled={submitting}
                     accessibilityRole="button"
                   >
                     <Text style={styles.submitBtnText}>

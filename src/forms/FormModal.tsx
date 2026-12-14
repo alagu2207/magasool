@@ -8,6 +8,7 @@ import { Button } from '../ui/Button';
 import { sound } from '../ui/sound';
 import { FORM_META, FormType, Field } from './fields';
 import { GOOGLE_FORMS, isFormConfigured, formResponseUrl, buildFormBody } from './googleForms';
+import { sendFormMail } from './mailApi';
 import { trackEvent } from '../analytics/analytics';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -62,6 +63,8 @@ export function FormModal({ which, onClose }: { which: FormType | null; onClose:
   };
 
   const submit = async () => {
+    if (status === 'submitting') return;
+
     // Note: we intentionally send only the form type (no names/phones/emails) to
     // analytics to avoid passing PII to GA/Meta.
     trackEvent('form_submit_attempt', { form: which });
@@ -72,35 +75,36 @@ export function FormModal({ which, onClose }: { which: FormType | null; onClose:
     }
 
     const cfg = GOOGLE_FORMS[which];
-    if (!isFormConfigured(cfg)) {
-      setStatus('error');
-      setServerError(
-        'Google Form is not configured yet. Add the form id + entry ids in src/forms/googleForms.ts.',
-      );
-      return;
-    }
 
     setStatus('submitting');
     setServerError('');
     try {
-      // Google Forms has no CORS headers, so we fire-and-forget with mode:'no-cors'.
-      // The response is opaque (unreadable) but the row is still saved to the form.
-      await fetch(formResponseUrl(cfg.formId), {
-        method: 'POST',
-        mode: 'no-cors',
-        body: buildFormBody(cfg, values),
-      });
+      const mailPromise = sendFormMail(which, values);
+      const googlePromise = isFormConfigured(cfg)
+        ? // Google Forms has no CORS headers, so we fire-and-forget with mode:'no-cors'.
+          // The response is opaque (unreadable) but the row is still saved to the form.
+          fetch(formResponseUrl(cfg.formId), {
+            method: 'POST',
+            mode: 'no-cors',
+            body: buildFormBody(cfg, values),
+          })
+        : Promise.resolve();
+
+      const [mailResult, googleResult] = await Promise.allSettled([mailPromise, googlePromise]);
+      if (googleResult.status === 'rejected') {
+        console.warn('[magasool] Google Form submission failed:', googleResult.reason);
+      }
+      if (mailResult.status === 'rejected') {
+        throw mailResult.reason;
+      }
+
       setStatus('success');
       // Successful lead — fire conversion in GA4 and as a Meta standard "Lead" event.
       trackEvent('form_submit', { form: which }, 'Lead');
     } catch (e: any) {
       setStatus('error');
       trackEvent('form_submit_error', { form: which });
-      setServerError(
-        e?.message?.includes('Failed to fetch')
-          ? 'Could not reach Google. Check your internet connection and try again.'
-          : e?.message || 'Something went wrong. Please try again.',
-      );
+      setServerError(e?.message || 'Something went wrong. Please try again.');
     }
   };
 
